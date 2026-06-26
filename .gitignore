@@ -1,0 +1,28 @@
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Deployment archives and generated copies
+*.zip
+moodink_hostinger_ready/
+hostinger_upload/
+
+# Commercial/private product assets excluded from the public portfolio repo
+moodink_deploy/assets/downloads/*.zip
+moodink_deploy/assets/catalog/**/*.png
+moodink_deploy/assets/catalog/**/*.jpg
+moodink_deploy/assets/catalog/**/*.jpeg
+moodink_deploy/assets/catalog/**/*.webp
+
+# Logs and temp
+*.log
+tmp/
+temp/
+
