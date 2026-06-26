@@ -18,7 +18,7 @@
   const REMEMBER_EMAIL_KEY = "moodink-remember-email";
   const CHECKOUT_CLEAR_KEY = "moodink-checkout-cleared";
   const BUILD_CHECK_KEY = "moodink-last-build-check";
-  const APP_BUILD_VERSION = "20260625a";
+  const APP_BUILD_VERSION = "20260626a";
   let sbClient = null;
   let currentSessionUser = null;
 
@@ -62,6 +62,52 @@
   function downloadUrlForProduct(productId) {
     if (!productId || productId === "pack-3") return "";
     return "assets/downloads/" + encodeURIComponent(productId) + ".zip";
+  }
+
+  const PROTECTED_MEDIA_SELECTOR = [
+    ".product-img-wrap",
+    ".modal-product-gallery",
+    ".gallery-thumb",
+    ".pack-include-item",
+    ".cart-line",
+    ".purchase-downloads",
+    ".about-img",
+    ".doodle-card",
+    ".mini-card"
+  ].join(",");
+
+  function protectImages(scope) {
+    $$("img", scope || document).forEach(img => {
+      img.setAttribute("draggable", "false");
+      img.setAttribute("oncontextmenu", "return false");
+    });
+  }
+
+  function initImageProtection() {
+    protectImages(document);
+
+    document.addEventListener("contextmenu", event => {
+      if (event.target.closest(PROTECTED_MEDIA_SELECTOR + ", img")) {
+        event.preventDefault();
+      }
+    });
+
+    document.addEventListener("dragstart", event => {
+      if (event.target.closest(PROTECTED_MEDIA_SELECTOR + ", img")) {
+        event.preventDefault();
+      }
+    });
+
+    if (window.MutationObserver) {
+      const observer = new MutationObserver(mutations => {
+        mutations.forEach(mutation => {
+          mutation.addedNodes.forEach(node => {
+            if (node.nodeType === 1) protectImages(node);
+          });
+        });
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
   }
 
   function getSupabaseClient() {
@@ -1964,6 +2010,7 @@
     // 2. UI interactions
     safe(initHeader,        "initHeader");
     safe(initScrollProgress,"initScrollProgress");
+    safe(initImageProtection, "initImageProtection");
     safe(initLogoScroll,    "initLogoScroll");
     safe(initMobileNav,     "initMobileNav");
     safe(initLangSwitch,    "initLangSwitch");

@@ -77,7 +77,22 @@ body {
 }
 
 img, svg, video { display: block; max-width: 100%; }
-img  { height: auto; object-fit: cover; }
+img  {
+  height: auto;
+  object-fit: cover;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.product-img-wrap img,
+.modal-product-gallery img,
+.pack-include-item img,
+.cart-line img,
+.purchase-downloads img,
+.about-img img,
+.doodle-card img,
+.mini-card img {
+  pointer-events: none;
+}
 button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
 a { color: inherit; text-decoration: none; }
 button,
